@@ -1,7 +1,7 @@
 using HospitalManager.Data;
+using HospitalManager.Dtos;
 using HospitalManager.Models;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Query;
 
 namespace HospitalManager.Endpoints;
 
@@ -27,23 +27,22 @@ public static class SpecialtyEndpoint
         });
 
         // Create new specialty
-        app.MapPost("/specialties", (AppDbContext db, Specialty newSpecialty) =>
+        app.MapPost("/specialties", (AppDbContext db, SpecialtyRequest request) =>
         {
-            if (string.IsNullOrWhiteSpace(newSpecialty.Name))
+            if (string.IsNullOrWhiteSpace(request.Name))
                 return Results.BadRequest("Field 'name' cannot be empty.");
 
-            newSpecialty.Name = newSpecialty.Name.Trim();
+            var specialty = new Specialty { Name = request.Name.Trim() };
 
-            if (db.Specialties.Any(s => s.Name == newSpecialty.Name))
+            if (db.Specialties.Any(s => s.Name == specialty.Name))
                 return Results.Conflict("This specialty already exists.");
 
-            newSpecialty.Id = 0;
+            db.Specialties.Add(specialty);
 
-            db.Specialties.Add(newSpecialty);
             try
             {
                 db.SaveChanges();
-                return Results.Created($"/specialties/{newSpecialty.Id}", newSpecialty);
+                return Results.Created($"/specialties/{specialty.Id}", specialty);
             }
             catch (DbUpdateException)
             {
@@ -52,17 +51,17 @@ public static class SpecialtyEndpoint
         });
 
         // Update a specialty by id
-        app.MapPut("/specialties/{id}", (AppDbContext db, int id, Specialty updatedSpecialty) =>
+        app.MapPut("/specialties/{id}", (AppDbContext db, int id, SpecialtyRequest request) =>
         {
             var specialty = db.Specialties.FirstOrDefault(s => s.Id == id);
 
             if (specialty == null)
                 return Results.NotFound();
 
-            if (string.IsNullOrWhiteSpace(updatedSpecialty.Name))
+            if (string.IsNullOrWhiteSpace(request.Name))
                 return Results.BadRequest("Field 'name' cannot be empty.");
 
-            specialty.Name = updatedSpecialty.Name.Trim();
+            specialty.Name = request.Name.Trim();
 
             try
             {
