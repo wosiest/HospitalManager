@@ -1,4 +1,5 @@
 using HospitalManager.Data;
+using HospitalManager.Endpoints;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -21,5 +22,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.MapSpecialtyEndpoints();
 
 app.Run();

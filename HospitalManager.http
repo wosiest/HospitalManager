@@ -1,6 +1,40 @@
-@HospitalManager_HostAddress = http://localhost:5244
+@host = http://localhost:5244
 
-GET {{HospitalManager_HostAddress}}/weatherforecast/
-Accept: application/json
+
+### 
+GET {{host}}/specialties
+
 
 ###
+GET {{host}}/specialties/1
+
+
+###
+POST {{host}}/specialties
+Content-Type: application/json
+
+{
+  "name": "    Test3"
+}
+
+
+###
+POST {{host}}/specialties
+Content-Type: application/json
+
+{
+  "name": "Neurology"
+}
+
+
+###
+PUT {{host}}/specialties/18
+Content-Type: application/json
+
+{
+  "name": "Pediatrics"
+}
+
+
+###
+DELETE {{host}}/specialties/17
