@@ -24,5 +24,6 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.MapSpecialtyEndpoints();
+app.MapDoctorEndpoints();
 
 app.Run();
