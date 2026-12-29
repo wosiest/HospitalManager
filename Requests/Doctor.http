@@ -19,6 +19,18 @@ GET {{host}}/doctors/{{doctorId}}
 GET {{host}}/doctors/99999
 
 
+### List doctors by specialty -> 200
+GET {{host}}/doctors?specialtyId={{specialtyId}}
+
+
+### List doctors by specialty, including inactive -> 200
+GET {{host}}/doctors?specialtyId={{specialtyId}}&includeInactive=true
+
+
+### List doctors by specialty that does not exist -> 200, empty list
+GET {{host}}/doctors?specialtyId=99999
+
+
 ### Create random doctor -> 201
 POST {{host}}/doctors
 Content-Type: application/json

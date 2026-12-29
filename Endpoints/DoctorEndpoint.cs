@@ -10,12 +10,14 @@ public static class DoctorEndpoint
     public static void MapDoctorEndpoints(this WebApplication app)
     {
         // List all doctors
-        app.MapGet("/doctors", (AppDbContext db, bool includeInactive = false) =>
+        app.MapGet("/doctors", (AppDbContext db, int? specialtyId, bool includeInactive = false) =>
         {
             return db
                 .Doctors.Include(d => d.Specialties)
                 .Where(d => includeInactive || d.IsActive)
-                .OrderBy(d => d.LastName).ThenBy(d => d.FirstName)
+                .Where(d => specialtyId == null || d.Specialties.Any(s => s.Id == specialtyId))
+                .OrderBy(d => d.LastName)
+                .ThenBy(d => d.FirstName)
                 .ToList()
                 .Select(DoctorResponse.From);
         });

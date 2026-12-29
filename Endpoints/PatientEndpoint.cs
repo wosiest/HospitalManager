@@ -14,7 +14,7 @@ public static class PatientEndpoint
         {
             return db
                 .Patients.Where(p => includeInactive || p.IsActive)
-                .OrderBy(d => d.LastName).ThenBy(d => d.FirstName)
+                .OrderBy(p => p.LastName).ThenBy(p => p.FirstName)
                 .ToList()
                 .Select(PatientResponse.From);
         });
