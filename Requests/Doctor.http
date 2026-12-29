@@ -1,0 +1,97 @@
+@host = http://localhost:5244
+@doctorId = 1
+@specialtyId = 1
+
+
+### List active doctors -> 200
+GET {{host}}/doctors
+
+
+### Get doctor by id -> 200
+GET {{host}}/doctors/{{doctorId}}
+
+
+### Get doctor that does not exist -> 404
+GET {{host}}/doctors/99999
+
+
+### Create random doctor -> 201
+POST {{host}}/doctors
+Content-Type: application/json
+
+{
+  "firstName": "Test",
+  "lastName": "Doctor {{$randomInt 1 1000}}",
+  "nationalId": "{{$randomInt 10000000 25000000}}-0",
+  "birthDate": "1985-04-20",
+  "email": "doctor{{$randomInt 1 1000}}@example.com",
+  "licenseNumber": "MED-{{$randomInt 1000 9999}}",
+  "specialtyIds": [{{specialtyId}}]
+}
+
+
+### Create with repeated specialties -> 201
+POST {{host}}/doctors
+Content-Type: application/json
+
+{
+  "firstName": "Test",
+  "lastName": "Doctor {{$randomInt 1 1000}}",
+  "nationalId": "{{$randomInt 10000000 25000000}}-0",
+  "birthDate": "1985-04-20",
+  "email": "doctor{{$randomInt 1 1000}}@example.com",
+  "licenseNumber": "MED-{{$randomInt 1000 9999}}",
+  "specialtyIds": [{{specialtyId}}, {{specialtyId}}]
+}
+
+
+### Create with empty name and invalid email -> 400
+POST {{host}}/doctors
+Content-Type: application/json
+
+{
+  "firstName": "   ",
+  "lastName": "Doctor",
+  "nationalId": "{{$randomInt 10000000 25000000}}-0",
+  "birthDate": "1985-04-20",
+  "email": "hola",
+  "licenseNumber": "MED-{{$randomInt 1000 9999}}",
+  "specialtyIds": [{{specialtyId}}]
+}
+
+
+### Create with a specialty that does not exist -> 400
+POST {{host}}/doctors
+Content-Type: application/json
+
+{
+  "firstName": "Test",
+  "lastName": "Doctor",
+  "nationalId": "{{$randomInt 10000000 25000000}}-0",
+  "birthDate": "1985-04-20",
+  "licenseNumber": "MED-{{$randomInt 1000 9999}}",
+  "specialtyIds": [{{specialtyId}}, 99999]
+}
+
+
+### Update doctor -> 200
+PUT {{host}}/doctors/{{doctorId}}
+Content-Type: application/json
+
+{
+  "firstName": "Ana",
+  "lastName": "Rojas",
+  "nationalId": "11111111-1",
+  "birthDate": "1985-04-20",
+  "city": "Santiago",
+  "licenseNumber": "MED-001",
+  "specialtyIds": [{{specialtyId}}]
+}
+
+
+### Disable doctor -> 200
+PATCH {{host}}/doctors/{{doctorId}}/disable
+
+
+### Enable doctor -> 200
+PATCH {{host}}/doctors/{{doctorId}}/enable

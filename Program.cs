@@ -12,6 +12,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
         "Server=localhost\\SQLEXPRESS;Database=HospitalManager;Trusted_Connection=True;TrustServerCertificate=True"
     )
 );
+builder.Services.AddValidation();
 
 var app = builder.Build();
 

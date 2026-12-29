@@ -29,27 +29,23 @@ public static class DoctorEndpoint
         // Create new doctor
         app.MapPost("/doctors", (AppDbContext db, DoctorRequest request) =>
         {
-            if (
-                string.IsNullOrWhiteSpace(request.FirstName)
-                || string.IsNullOrWhiteSpace(request.LastName)
-                || string.IsNullOrWhiteSpace(request.LicenseNumber)
-            )
-                return Results.BadRequest("One or more required fields are empty.");
-
             var specialties = db
                 .Specialties.Where(s => request.SpecialtyIds.Contains(s.Id))
                 .ToList();
+
+            if (specialties.Count != request.SpecialtyIds.Distinct().Count())
+                return Results.BadRequest("One or more specialties do not exist.");
 
             var doctor = new Doctor
             {
                 FirstName = request.FirstName.Trim(),
                 LastName = request.LastName.Trim(),
-                NationalId = request.NationalId,
-                BirthDate = request.BirthDate,
+                NationalId = request.NationalId.Trim(),
+                BirthDate = request.BirthDate!.Value,
                 Email = request.Email,
                 PhoneNumber = request.PhoneNumber,
                 City = request.City,
-                LicenseNumber = request.LicenseNumber,
+                LicenseNumber = request.LicenseNumber.Trim(),
                 RegistrationDate = DateTime.Now,
                 Specialties = specialties,
             };
@@ -69,7 +65,70 @@ public static class DoctorEndpoint
             }
         });
 
-        //TODO: Put & Delete
-        
+        //Update an existing doctor
+        app.MapPut("/doctors/{id}", (AppDbContext db, DoctorRequest request, int id) =>
+        {
+            var doctor = db.Doctors.Include(d => d.Specialties).FirstOrDefault(d => d.Id == id);
+
+            if (doctor == null)
+                return Results.NotFound();
+
+            var specialties = db
+                .Specialties.Where(s => request.SpecialtyIds.Contains(s.Id))
+                .ToList();
+
+            if (specialties.Count != request.SpecialtyIds.Distinct().Count())
+                return Results.BadRequest("One or more specialties do not exist.");
+
+            doctor.FirstName = request.FirstName.Trim();
+            doctor.LastName = request.LastName.Trim();
+            doctor.NationalId = request.NationalId.Trim();
+            doctor.BirthDate = request.BirthDate!.Value;
+            doctor.Email = request.Email;
+            doctor.PhoneNumber = request.PhoneNumber;
+            doctor.City = request.City;
+            doctor.LicenseNumber = request.LicenseNumber.Trim();
+            doctor.Specialties = specialties;
+
+            try
+            {
+                db.SaveChanges();
+                return Results.Ok(DoctorResponse.From(doctor));
+            }
+            catch (DbUpdateException)
+            {
+                return Results.Conflict(
+                    "A doctor with this License Number or National ID already exists."
+                );
+            }
+        });
+
+        // Disable a doctor
+        app.MapPatch("/doctors/{id}/disable", (AppDbContext db, int id) =>
+        {
+            var doctor = db.Doctors.FirstOrDefault(d => d.Id == id);
+
+            if (doctor == null)
+                return Results.NotFound();
+
+            doctor.IsActive = false;
+            db.SaveChanges();
+
+            return Results.Ok();
+        });
+
+        // Enable a doctor
+        app.MapPatch("/doctors/{id}/enable", (AppDbContext db, int id) =>
+        {
+            var doctor = db.Doctors.FirstOrDefault(d => d.Id == id);
+
+            if (doctor == null)
+                return Results.NotFound();
+
+            doctor.IsActive = true;
+            db.SaveChanges();
+
+            return Results.Ok();
+        });
     }
 }

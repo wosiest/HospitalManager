@@ -1,13 +1,15 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace HospitalManager.Dtos;
 
 public record class DoctorRequest(
-    string FirstName,
-    string LastName,
-    string NationalId,
-    DateOnly BirthDate,
-    string? Email,
+    [Required] string FirstName,
+    [Required] string LastName,
+    [Required] string NationalId,
+    [Required] DateOnly? BirthDate,
+    [EmailAddress] string? Email,
     string? PhoneNumber,
     string? City,
-    string LicenseNumber,
-    List<int> SpecialtyIds
+    [Required] string LicenseNumber,
+    [Required] List<int> SpecialtyIds
 );
