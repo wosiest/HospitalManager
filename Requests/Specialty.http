@@ -1,0 +1,77 @@
+@host = http://localhost:5244
+@specialtyId = 1
+
+
+### List specialties -> 200
+GET {{host}}/specialties
+
+
+### Get specialty by id -> 200
+GET {{host}}/specialties/{{specialtyId}}
+
+
+### Get specialty that does not exist -> 404
+GET {{host}}/specialties/99999
+
+
+### Create random specialty, ignores id -> 201
+POST {{host}}/specialties
+Content-Type: application/json
+
+{
+  "id": 500,
+  "name": "Specialty {{$randomInt 1 10000}}"
+}
+
+
+### Create Dermatology -> 201 (second time -> 409)
+POST {{host}}/specialties
+Content-Type: application/json
+
+{
+  "name": "Dermatology"
+}
+
+
+### Same name with spaces and lowercase -> 409
+POST {{host}}/specialties
+Content-Type: application/json
+
+{
+  "name": "   dermatology   "
+}
+
+
+### Create with blank name -> 400
+POST {{host}}/specialties
+Content-Type: application/json
+
+{
+  "name": "   "
+}
+
+
+### Update specialty -> 200
+PUT {{host}}/specialties/{{specialtyId}}
+Content-Type: application/json
+
+{
+  "name": "Pediatrics"
+}
+
+
+### Update with a name used by another -> 409
+PUT {{host}}/specialties/{{specialtyId}}
+Content-Type: application/json
+
+{
+  "name": "Dermatology"
+}
+
+
+### Delete specialty assigned to a doctor -> 409
+DELETE {{host}}/specialties/{{specialtyId}}
+
+
+### Delete unused specialty -> 204 (change the id)
+DELETE {{host}}/specialties/99999

@@ -12,7 +12,7 @@ public static class SpecialtyEndpoint
         // List all specialties
         app.MapGet("/specialties", (AppDbContext db) =>
         {
-            return db.Specialties.ToList();
+            return db.Specialties.OrderBy(s => s.Name).ToList().Select(SpecialtyResponse.From);
         });
 
         // Get specialty by id
@@ -23,15 +23,12 @@ public static class SpecialtyEndpoint
             if (specialty == null)
                 return Results.NotFound();
 
-            return Results.Ok(specialty);
+            return Results.Ok(SpecialtyResponse.From(specialty));
         });
 
         // Create new specialty
         app.MapPost("/specialties", (AppDbContext db, SpecialtyRequest request) =>
         {
-            if (string.IsNullOrWhiteSpace(request.Name))
-                return Results.BadRequest("Field 'name' cannot be empty.");
-
             var specialty = new Specialty { Name = request.Name.Trim() };
 
             if (db.Specialties.Any(s => s.Name == specialty.Name))
@@ -42,7 +39,10 @@ public static class SpecialtyEndpoint
             try
             {
                 db.SaveChanges();
-                return Results.Created($"/specialties/{specialty.Id}", specialty);
+                return Results.Created(
+                    $"/specialties/{specialty.Id}",
+                    SpecialtyResponse.From(specialty)
+                );
             }
             catch (DbUpdateException)
             {
@@ -58,15 +58,12 @@ public static class SpecialtyEndpoint
             if (specialty == null)
                 return Results.NotFound();
 
-            if (string.IsNullOrWhiteSpace(request.Name))
-                return Results.BadRequest("Field 'name' cannot be empty.");
-
             specialty.Name = request.Name.Trim();
 
             try
             {
                 db.SaveChanges();
-                return Results.Ok(specialty);
+                return Results.Ok(SpecialtyResponse.From(specialty));
             }
             catch (DbUpdateException)
             {
@@ -81,6 +78,9 @@ public static class SpecialtyEndpoint
 
             if (specialty == null)
                 return Results.NotFound();
+
+            if (db.Doctors.Any(d => d.Specialties.Any(s => s.Id == id)))
+                return Results.Conflict("This specialty is assigned to one or more doctors.");
 
             db.Specialties.Remove(specialty);
             db.SaveChanges();
