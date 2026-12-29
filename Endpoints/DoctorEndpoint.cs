@@ -110,7 +110,7 @@ public static class DoctorEndpoint
         // Disable a doctor
         app.MapPatch("/doctors/{id}/disable", (AppDbContext db, int id) =>
         {
-            var doctor = db.Doctors.FirstOrDefault(d => d.Id == id);
+            var doctor = db.Doctors.Include(d => d.Specialties).FirstOrDefault(d => d.Id == id);
 
             if (doctor == null)
                 return Results.NotFound();
@@ -118,13 +118,13 @@ public static class DoctorEndpoint
             doctor.IsActive = false;
             db.SaveChanges();
 
-            return Results.Ok();
+            return Results.Ok(DoctorResponse.From(doctor));
         });
 
         // Enable a doctor
         app.MapPatch("/doctors/{id}/enable", (AppDbContext db, int id) =>
         {
-            var doctor = db.Doctors.FirstOrDefault(d => d.Id == id);
+            var doctor = db.Doctors.Include(d => d.Specialties).FirstOrDefault(d => d.Id == id);
 
             if (doctor == null)
                 return Results.NotFound();
@@ -132,7 +132,21 @@ public static class DoctorEndpoint
             doctor.IsActive = true;
             db.SaveChanges();
 
-            return Results.Ok();
+            return Results.Ok(DoctorResponse.From(doctor));
         });
+
+        // Delete a doctor
+        // app.MapDelete("/doctors/{id}", (AppDbContext db, int id) =>
+        // {
+        //     var doctor = db.Doctors.FirstOrDefault(d => d.Id == id);
+
+        //     if (doctor == null)
+        //         return Results.NotFound();
+
+        //     db.Doctors.Remove(doctor);
+        //     db.SaveChanges();
+
+        //     return Results.NoContent();
+        // });
     }
 }

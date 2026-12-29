@@ -6,8 +6,10 @@
 ### List active doctors -> 200,
 GET {{host}}/doctors
 
+
 ### List all doctors -> 200
 GET {{host}}/doctors?includeInactive=true
+
 
 ### Get doctor by id -> 200
 GET {{host}}/doctors/{{doctorId}}
@@ -97,3 +99,7 @@ PATCH {{host}}/doctors/{{doctorId}}/disable
 
 ### Enable doctor -> 200
 PATCH {{host}}/doctors/{{doctorId}}/enable
+
+
+### Delete doctor -> 204 (disabled until roles exist)
+# DELETE {{host}}/doctors/{{doctorId}}
