@@ -3,9 +3,11 @@
 @specialtyId = 1
 
 
-### List active doctors -> 200
+### List active doctors -> 200,
 GET {{host}}/doctors
 
+### List all doctors -> 200
+GET {{host}}/doctors?includeInactive=true
 
 ### Get doctor by id -> 200
 GET {{host}}/doctors/{{doctorId}}
