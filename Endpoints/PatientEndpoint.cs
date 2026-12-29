@@ -148,18 +148,18 @@ public static class PatientEndpoint
             return Results.Ok(PatientResponse.From(patient));
         });
 
-        // Delete a patient
-        app.MapDelete("/patients/{id}", (AppDbContext db, int id) =>
-        {
-            var patient = db.Patients.FirstOrDefault(p => p.Id == id);
+        // Delete a patient (disabled until roles exist)
+        // app.MapDelete("/patients/{id}", (AppDbContext db, int id) =>
+        // {
+        //     var patient = db.Patients.FirstOrDefault(p => p.Id == id);
 
-            if (patient == null)
-                return Results.NotFound();
+        //     if (patient == null)
+        //         return Results.NotFound();
 
-            db.Patients.Remove(patient);
-            db.SaveChanges();
+        //     db.Patients.Remove(patient);
+        //     db.SaveChanges();
 
-            return Results.NoContent();
-        });
+        //     return Results.NoContent();
+        // });
     }
 }
