@@ -1,0 +1,130 @@
+@host = http://localhost:5244
+@patientId = 1
+
+### List active patients -> 200
+GET {{host}}/patients
+
+### List all patients -> 200
+GET {{host}}/patients?includeInactive=true
+
+### Get patient by id -> 200
+GET {{host}}/patients/{{patientId}}
+
+### Get patient that does not exist -> 404
+GET {{host}}/patients/99999
+
+### Create fixed patient -> 201 (second time -> 409)
+POST {{host}}/patients
+Content-Type: application/json
+
+{
+  "firstName": "Maria",
+  "lastName": "Perez",
+  "nationalId": "33333333-3",
+  "birthDate": "1990-06-15",
+  "email": "maria.perez@example.com",
+  "phoneNumber": "+56 9 0000 0000",
+  "city": "Santiago",
+  "bloodType": "O+",
+  "emergencyContactName": "Pedro Perez",
+  "emergencyContactPhone": "+56 9 1111 1111",
+  "allergyStatus": "Yes",
+  "allergies": ["Penicillin", "Peanuts"]
+}
+
+### Create random patient, allergies unknown -> 201
+POST {{host}}/patients
+Content-Type: application/json
+
+{
+  "firstName": "Test",
+  "lastName": "Patient {{$randomInt 1 1000}}",
+  "nationalId": "{{$randomInt 10000000 25000000}}-0",
+  "birthDate": "1990-06-15",
+  "allergyStatus": "Unknown"
+}
+
+### Status Yes without allergies -> 400
+POST {{host}}/patients
+Content-Type: application/json
+
+{
+  "firstName": "Test",
+  "lastName": "Patient",
+  "nationalId": "{{$randomInt 10000000 25000000}}-0",
+  "birthDate": "1990-06-15",
+  "allergyStatus": "Yes"
+}
+
+### Status Yes with only blank allergies -> 400
+POST {{host}}/patients
+Content-Type: application/json
+
+{
+  "firstName": "Test",
+  "lastName": "Patient",
+  "nationalId": "{{$randomInt 10000000 25000000}}-0",
+  "birthDate": "1990-06-15",
+  "allergyStatus": "Yes",
+  "allergies": ["", "   "]
+}
+
+### Status No with allergies -> 400
+POST {{host}}/patients
+Content-Type: application/json
+
+{
+  "firstName": "Test",
+  "lastName": "Patient",
+  "nationalId": "{{$randomInt 10000000 25000000}}-0",
+  "birthDate": "1990-06-15",
+  "allergyStatus": "No",
+  "allergies": ["Penicillin"]
+}
+
+### Status Unknown with allergies -> 400
+POST {{host}}/patients
+Content-Type: application/json
+
+{
+  "firstName": "Test",
+  "lastName": "Patient",
+  "nationalId": "{{$randomInt 10000000 25000000}}-0",
+  "birthDate": "1990-06-15",
+  "allergyStatus": "Unknown",
+  "allergies": ["Penicillin"]
+}
+
+### Missing birthDate and allergyStatus, invalid email -> 400
+POST {{host}}/patients
+Content-Type: application/json
+
+{
+  "firstName": "   ",
+  "lastName": "Patient",
+  "nationalId": "{{$randomInt 10000000 25000000}}-0",
+  "email": "hola"
+}
+
+### Update patient -> 200
+PUT {{host}}/patients/{{patientId}}
+Content-Type: application/json
+
+{
+  "firstName": "Maria",
+  "lastName": "Perez",
+  "nationalId": "33333333-3",
+  "birthDate": "1990-06-15",
+  "city": "Valparaiso",
+  "bloodType": "O+",
+  "allergyStatus": "No"
+}
+
+### Disable patient -> 200
+PATCH {{host}}/patients/{{patientId}}/disable
+
+### Enable patient -> 200
+PATCH {{host}}/patients/{{patientId}}/enable
+
+### Delete patient -> 204 (disabled until roles exist)
+# DELETE {{host}}/patients/{{patientId}}

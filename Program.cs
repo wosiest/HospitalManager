@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using HospitalManager.Data;
 using HospitalManager.Endpoints;
 using Microsoft.EntityFrameworkCore;
@@ -11,6 +12,9 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(
         "Server=localhost\\SQLEXPRESS;Database=HospitalManager;Trusted_Connection=True;TrustServerCertificate=True"
     )
+);
+builder.Services.ConfigureHttpJsonOptions(options =>
+    options.SerializerOptions.Converters.Add(new JsonStringEnumConverter())
 );
 builder.Services.AddValidation();
 
@@ -26,5 +30,6 @@ app.UseHttpsRedirection();
 
 app.MapSpecialtyEndpoints();
 app.MapDoctorEndpoints();
+app.MapPatientEndpoints();
 
 app.Run();
