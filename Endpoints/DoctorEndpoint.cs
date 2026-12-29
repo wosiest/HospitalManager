@@ -15,6 +15,7 @@ public static class DoctorEndpoint
             return db
                 .Doctors.Include(d => d.Specialties)
                 .Where(d => includeInactive || d.IsActive)
+                .OrderBy(d => d.LastName).ThenBy(d => d.FirstName)
                 .ToList()
                 .Select(DoctorResponse.From);
         });
