@@ -1,1 +1,24 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --color-primary: #9b2f5f;
+  --color-primary-dark: #7a2149;
+  --color-primary-soft: #f6e3ec;
+  --color-background: #f8f1f5;
+  --color-surface: #ffffff;
+  --color-text: #3a2334;
+  --color-text-muted: #6a5263;
+  --color-border: #dcc8d3;
+  --color-danger: #a3231f;
+  --radius-card: 24px;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: Nunito, system-ui, sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}

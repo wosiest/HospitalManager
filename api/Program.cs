@@ -13,6 +13,11 @@ builder.Services.AddDbContext<AppDbContext>(options =>
         "Server=localhost\\SQLEXPRESS;Database=HospitalManager;Trusted_Connection=True;TrustServerCertificate=True"
     )
 );
+builder.Services.AddCors(options =>
+    options.AddDefaultPolicy(policy =>
+        policy.WithOrigins("http://localhost:4200").AllowAnyHeader().AllowAnyMethod()
+    )
+);
 builder.Services.ConfigureHttpJsonOptions(options =>
     options.SerializerOptions.Converters.Add(new JsonStringEnumConverter())
 );
@@ -27,6 +32,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseCors();
 
 app.MapSpecialtyEndpoints();
 app.MapDoctorEndpoints();
