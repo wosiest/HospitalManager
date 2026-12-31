@@ -1,9 +1,15 @@
-import { Service, signal } from '@angular/core';
+import { effect, Service, signal } from '@angular/core';
 import { Language, TranslationKey, translations } from './translations';
 
 @Service()
 export class Translator {
-  readonly language = signal<Language>('es');
+  readonly language = signal<Language>('en');
+
+  constructor() {
+    effect(() => {
+      document.documentElement.lang = this.language();
+    });
+  }
 
   toggle() {
     this.language.update((current) => (current === 'es' ? 'en' : 'es'));
