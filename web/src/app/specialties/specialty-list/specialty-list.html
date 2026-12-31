@@ -1,6 +1,14 @@
-<h1>Specialties</h1>
-<ul>
-  @for (specialty of specialties(); track specialty.id) {
-    <li>{{ specialty.name }}</li>
-  }
-</ul>
+<main class="page">
+  <h1>Specialties</h1>
+
+  <section class="grid">
+    @for (specialty of specialties(); track specialty.id) {
+      <article class="card">
+        <div class="initial">{{ specialty.name.charAt(0).toUpperCase() }}</div>
+        <h2>{{ specialty.name }}</h2>
+      </article>
+    } @empty {
+      <p>No specialties yet.</p>
+    }
+  </section>
+</main>
