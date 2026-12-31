@@ -1,5 +1,6 @@
 const en = {
   'common.name': 'Name',
+  'common.fullName': 'Full name',
   'common.cancel': 'Cancel',
   'common.save': 'Save',
   'common.edit': 'Edit',
@@ -7,6 +8,9 @@ const en = {
   'common.deleteWarning': 'This action cannot be undone.',
   'common.deleteConfirm': 'Yes, delete',
   'common.errorLength': 'Must be between {min} and {max} characters long.',
+  'common.status': 'Status',
+  'common.active': 'Active',
+  'common.inactive': 'Inactive',
   'specialties.title': 'Specialties',
   'specialties.desc': 'The medical areas you can assign to each doctor.',
   'specialties.add': 'New specialty',
@@ -19,12 +23,14 @@ const en = {
   'specialties.searchNoMatch': 'No specialties matching "{text}" were found',
   'specialties.listEmpty': 'There are no specialties yet',
   'doctors.title': 'Doctors',
+  'doctors.licenseNumber': 'License number',
 };
 
 export type TranslationKey = keyof typeof en;
 
 const es: Record<TranslationKey, string> = {
   'common.name': 'Nombre',
+  'common.fullName': 'Nombre completo',
   'common.cancel': 'Cancelar',
   'common.save': 'Guardar',
   'common.edit': 'Editar',
@@ -32,6 +38,9 @@ const es: Record<TranslationKey, string> = {
   'common.deleteWarning': 'Esta acción no se puede deshacer.',
   'common.deleteConfirm': 'Sí, borrar',
   'common.errorLength': 'Debe tener entre {min} y {max} caracteres.',
+  'common.status': 'Estado',
+  'common.active': 'Activo',
+  'common.inactive': 'Inactivo',
   'specialties.title': 'Especialidades',
   'specialties.desc': 'Las áreas médicas que puedes asignar a cada médico.',
   'specialties.add': 'Nueva especialidad',
@@ -44,6 +53,7 @@ const es: Record<TranslationKey, string> = {
   'specialties.searchNoMatch': 'No se encontraron especialidades que coincidan con "{text}"',
   'specialties.listEmpty': 'Aún no hay especialidades',
   'doctors.title': 'Médicos',
+  'doctors.licenseNumber': 'Número de licencia',
 };
 
 export const translations = { en, es };
