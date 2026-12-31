@@ -1,14 +1,98 @@
 <main class="page">
-  <h1>Specialties</h1>
+  <header class="page-header">
+    <div>
+      <h1>Specialties</h1>
+      <p class="muted">The medical areas you can assign to each doctor.</p>
+    </div>
+    <div class="actions">
+      <input
+        type="search"
+        class="search"
+        placeholder="Search by name"
+        aria-label="Search by name"
+        [(ngModel)]="search"
+      />
+      <button type="button" class="button primary" (click)="openPanel()">New specialty</button>
+    </div>
+  </header>
 
-  <section class="grid">
-    @for (specialty of specialties(); track specialty.id) {
-      <article class="card">
-        <div class="initial">{{ specialty.name.charAt(0).toUpperCase() }}</div>
-        <h2>{{ specialty.name }}</h2>
-      </article>
-    } @empty {
-      <p>No specialties yet.</p>
+  <div class="layout">
+    <section class="grid">
+      @for (specialty of filtered(); track specialty.id) {
+        <article class="card">
+          @if (editingId() === specialty.id) {
+            <form class="form" (ngSubmit)="saveEdit(specialty.id)">
+              <label for="edit-name">Edit name</label>
+              <input id="edit-name" name="editName" maxlength="100" [(ngModel)]="editName" />
+              @if (editError()) {
+                <p class="error" role="alert">{{ editError() }}</p>
+              }
+              <div class="card-actions">
+                <button type="submit" class="button primary" [disabled]="saving()">Save</button>
+                <button type="button" class="button" (click)="cancelEdit()">Cancel</button>
+              </div>
+            </form>
+          } @else {
+            <div class="initial" aria-hidden="true">
+              {{ specialty.name.charAt(0).toUpperCase() }}
+            </div>
+            <h2>{{ specialty.name }}</h2>
+            @if (deleteError()?.id === specialty.id) {
+              <p class="notice" role="alert">{{ deleteError()?.message }}</p>
+            }
+            <div class="card-actions">
+              <button type="button" class="button soft" (click)="startEdit(specialty)">Edit</button>
+              <button type="button" class="button" (click)="askDelete(specialty, confirmDialog)">
+                Delete
+              </button>
+            </div>
+          }
+        </article>
+      } @empty {
+        @if (loading()) {
+          <p class="muted">Loading specialties...</p>
+        } @else if (loadError()) {
+          <p class="notice" role="alert">{{ loadError() }}</p>
+        } @else if (search()) {
+          <p class="muted">No specialties match "{{ search() }}".</p>
+        } @else {
+          <p class="muted">No specialties yet.</p>
+        }
+      }
+    </section>
+
+    @if (panelOpen()) {
+      <aside class="panel">
+        <form class="form" (ngSubmit)="create()">
+          <h2>New specialty</h2>
+          <label for="new-name">Name</label>
+          <input
+            id="new-name"
+            name="newName"
+            maxlength="100"
+            placeholder="E.g. Ophthalmology"
+            [(ngModel)]="newName"
+          />
+          @if (createError()) {
+            <p class="error" role="alert">{{ createError() }}</p>
+          }
+          <button type="submit" class="button primary" [disabled]="saving()">
+            Create specialty
+          </button>
+          <button type="button" class="button" (click)="closePanel()">Cancel</button>
+        </form>
+      </aside>
     }
-  </section>
+  </div>
+
+  <dialog #confirmDialog class="dialog" aria-labelledby="confirm-title">
+    <h2 id="confirm-title">Delete {{ toDelete()?.name }}?</h2>
+    <p class="muted">This action cannot be undone.</p>
+    <div class="card-actions">
+      <button type="button" class="button" (click)="confirmDialog.close()">Cancel</button>
+      <button type="button" class="button danger" (click)="confirmDelete(confirmDialog)">
+        Yes, delete
+      </button>
+    </div>
+  </dialog>
 </main>

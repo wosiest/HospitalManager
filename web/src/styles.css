@@ -8,6 +8,9 @@
   --color-text-muted: #6a5263;
   --color-border: #dcc8d3;
   --color-danger: #a3231f;
+  --color-on-primary: #ffffff;
+  --color-notice: #6b3e00;
+  --color-notice-soft: #ffefd6;
   --radius-card: 24px;
 }
 
