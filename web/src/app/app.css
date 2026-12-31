@@ -42,18 +42,34 @@ nav a.active {
 }
 
 .language {
-  min-height: 44px;
-  margin-left: auto;
-  font-weight: 500;
-  padding: 0 10px;
   border-radius: 22px;
   border: 0;
   background: var(--color-primary-soft);
   color: var(--color-primary-dark);
+  margin-left: auto;
+  min-height: 44px;
+  padding: 0;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
   cursor: pointer;
 
-  &:hover {
-    background: var(--color-primary-dark);
-    color: var(--color-primary-soft);
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 4px 50% 4px 4px;
+    border-radius: 18px;
+    background: var(--color-surface);
+    transition: transform 0.2s;
+  }
+
+  &.en::before {
+    transform: translateX(100%);
+  }
+
+  span {
+    position: relative;
+    padding: 0 14px;
   }
 }

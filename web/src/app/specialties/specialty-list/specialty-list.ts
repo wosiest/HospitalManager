@@ -6,6 +6,7 @@ import { Specialty } from '../specialty';
 import { SpecialtyApi } from '../specialty-api';
 
 const MIN_LENGTH = 3;
+const MAX_LENGTH = 100;
 
 @Component({
   imports: [FormsModule],
@@ -147,6 +148,11 @@ export class SpecialtyList {
   }
 
   private validate(name: string): string {
-    return name.length < MIN_LENGTH ? `Use at least ${MIN_LENGTH} characters.` : '';
+    return name.length < MIN_LENGTH || name.length > MAX_LENGTH
+      ? this.i18n.t('common.errorLength', {
+          min: MIN_LENGTH.toString(),
+          max: MAX_LENGTH.toString(),
+        })
+      : '';
   }
 }

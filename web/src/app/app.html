@@ -6,8 +6,14 @@
         {{ i18n.t('specialties.title') }}
       </a>
     </nav>
-    <button class="language" type="button" (click)="i18n.toggle()">
-      {{ i18n.language() === 'en' ? 'ES' : 'EN' }}
+    <button
+      class="language"
+      type="button"
+      [class.en]="i18n.language() === 'en'"
+      (click)="i18n.toggle()"
+    >
+      <span>ES</span>
+      <span>EN</span>
     </button>
   </div>
 </header>
