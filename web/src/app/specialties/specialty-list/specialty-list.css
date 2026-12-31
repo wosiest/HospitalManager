@@ -1,28 +1,3 @@
-.page {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 36px 24px;
-}
-
-h1,
-h2,
-p {
-  margin: 0;
-}
-
-.muted {
-  color: var(--color-text-muted);
-}
-
-.page-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 20px;
-  margin-bottom: 28px;
-}
-
 .actions {
   display: flex;
   flex-wrap: wrap;

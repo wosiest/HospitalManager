@@ -12,7 +12,7 @@ const en = {
   'common.active': 'Active',
   'common.inactive': 'Inactive',
   'specialties.title': 'Specialties',
-  'specialties.desc': 'The medical areas you can assign to each doctor.',
+  'specialties.desc': 'The medical areas you can assign to each doctor',
   'specialties.add': 'New specialty',
   'specialties.create': 'Create specialty',
   'specialties.createPlaceholder': 'E.g. Ophthalmology',
@@ -23,6 +23,7 @@ const en = {
   'specialties.searchNoMatch': 'No specialties matching "{text}" were found',
   'specialties.listEmpty': 'There are no specialties yet',
   'doctors.title': 'Doctors',
+  'doctors.desc': 'A list of the medical personnel',
   'doctors.licenseNumber': 'License number',
 };
 
@@ -42,7 +43,7 @@ const es: Record<TranslationKey, string> = {
   'common.active': 'Activo',
   'common.inactive': 'Inactivo',
   'specialties.title': 'Especialidades',
-  'specialties.desc': 'Las áreas médicas que puedes asignar a cada médico.',
+  'specialties.desc': 'Las áreas médicas que puedes asignar a cada médico',
   'specialties.add': 'Nueva especialidad',
   'specialties.edit': 'Editar nombre',
   'specialties.create': 'Crear especialidad',
@@ -53,6 +54,7 @@ const es: Record<TranslationKey, string> = {
   'specialties.searchNoMatch': 'No se encontraron especialidades que coincidan con "{text}"',
   'specialties.listEmpty': 'Aún no hay especialidades',
   'doctors.title': 'Médicos',
+  'doctors.desc': 'Lista del personal médico registrado',
   'doctors.licenseNumber': 'Número de licencia',
 };
 

@@ -1,24 +1,33 @@
-<table>
-  <thead>
-    <tr>
-      <th scope="col">{{ i18n.t('common.fullName') }}</th>
-      <th scope="col">{{ i18n.t('doctors.licenseNumber') }}</th>
-      <th scope="col">{{ i18n.t('specialties.title') }}</th>
-      <th scope="col">{{ i18n.t('common.status') }}</th>
-    </tr>
-  </thead>
-  <tbody>
-    @for (doctor of doctors(); track doctor.id) {
+<main class="page">
+  <header class="page-header">
+    <div>
+      <h1>{{ i18n.t('doctors.title') }}</h1>
+      <p class="muted">{{ i18n.t('doctors.desc') }}</p>
+    </div>
+  </header>
+
+  <table>
+    <thead>
       <tr>
-        <td>{{ doctor.lastName }}, {{ doctor.firstName }}</td>
-        <td>{{ doctor.licenseNumber }}</td>
-        <td>
-          @for (specialty of doctor.specialties; track specialty.id) {
-            <span>{{ specialty.name }}</span>
-          }
-        </td>
-        <td>{{ i18n.t(doctor.isActive ? 'common.active' : 'common.inactive') }}</td>
+        <th scope="col">{{ i18n.t('common.fullName') }}</th>
+        <th scope="col">{{ i18n.t('doctors.licenseNumber') }}</th>
+        <th scope="col">{{ i18n.t('specialties.title') }}</th>
+        <th scope="col">{{ i18n.t('common.status') }}</th>
       </tr>
-    }
-  </tbody>
-</table>
+    </thead>
+    <tbody>
+      @for (doctor of doctors(); track doctor.id) {
+        <tr>
+          <td>{{ doctor.lastName }}, {{ doctor.firstName }}</td>
+          <td>{{ doctor.licenseNumber }}</td>
+          <td>
+            @for (specialty of doctor.specialties; track specialty.id) {
+              <span>{{ specialty.name }}</span>
+            }
+          </td>
+          <td>{{ i18n.t(doctor.isActive ? 'common.active' : 'common.inactive') }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</main>
