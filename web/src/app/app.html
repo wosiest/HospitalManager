@@ -3,9 +3,12 @@
     <span class="brand">HospitalManager</span>
     <nav aria-label="Main">
       <a routerLink="/specialties" routerLinkActive="active" ariaCurrentWhenActive="page">
-        Specialties
+        {{ i18n.t('specialties.title') }}
       </a>
     </nav>
+    <button class="language" type="button" (click)="i18n.toggle()">
+      {{ i18n.language() === 'en' ? 'ES' : 'EN' }}
+    </button>
   </div>
 </header>
 
