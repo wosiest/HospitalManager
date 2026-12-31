@@ -10,6 +10,7 @@ It is a portfolio project, built step by step with a REST API and a web client. 
 - **Doctors:** each one can have several specialties. They can be filtered by specialty, and are disabled instead of deleted
 - **Patients:** emergency contact, blood type and allergies. The allergy status tells apart "no allergies" from "unknown"
 - Validation and clear error messages in every endpoint
+- English and Spanish UI (i18n) with type-safe translation keys
 
 The API covers the three modules. The web client covers specialties so far.
 
@@ -86,7 +87,7 @@ The files in `api/Requests` have an example of each request, including the ones 
 ## Next steps
 
 - Web pages for doctors and patients
-- English and Spanish
 - Users and roles
 - Appointments and medical exams
 - Automated tests
+- Error messages in both languages
