@@ -31,6 +31,9 @@ public static class SpecialtyEndpoint
         {
             var specialty = new Specialty { Name = request.Name.Trim() };
 
+            if (specialty.Name.Length < 3 || specialty.Name.Length > 100)
+                return Results.BadRequest("Specialty name must be between 3 and 100 characters.");
+
             if (db.Specialties.Any(s => s.Name == specialty.Name))
                 return Results.Conflict("This specialty already exists.");
 
@@ -58,7 +61,12 @@ public static class SpecialtyEndpoint
             if (specialty == null)
                 return Results.NotFound();
 
-            specialty.Name = request.Name.Trim();
+            var name = request.Name.Trim();
+
+            if (name.Length < 3 || name.Length > 100)
+                return Results.BadRequest("Specialty name must be between 3 and 100 characters.");
+
+            specialty.Name = name;
 
             try
             {
