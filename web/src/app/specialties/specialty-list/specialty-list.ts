@@ -1,10 +1,12 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { getErrorMessage } from '../../shared/api-error';
+import { Translator } from '../../i18n/translator';
 import { Specialty } from '../specialty';
 import { SpecialtyApi } from '../specialty-api';
 
 const MIN_LENGTH = 3;
+const MAX_LENGTH = 100;
 
 @Component({
   imports: [FormsModule],
@@ -14,6 +16,7 @@ const MIN_LENGTH = 3;
 })
 export class SpecialtyList {
   private readonly api = inject(SpecialtyApi);
+  protected readonly i18n = inject(Translator);
 
   // List and search
   protected readonly specialties = signal<Specialty[]>([]);
@@ -145,6 +148,11 @@ export class SpecialtyList {
   }
 
   private validate(name: string): string {
-    return name.length < MIN_LENGTH ? `Use at least ${MIN_LENGTH} characters.` : '';
+    return name.length < MIN_LENGTH || name.length > MAX_LENGTH
+      ? this.i18n.t('common.errorLength', {
+          min: MIN_LENGTH.toString(),
+          max: MAX_LENGTH.toString(),
+        })
+      : '';
   }
 }

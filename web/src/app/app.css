@@ -40,3 +40,36 @@ nav a.active {
   background: var(--color-primary-soft);
   color: var(--color-primary-dark);
 }
+
+.language {
+  border-radius: 22px;
+  border: 0;
+  background: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+  margin-left: auto;
+  min-height: 44px;
+  padding: 0;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  cursor: pointer;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 4px 50% 4px 4px;
+    border-radius: 18px;
+    background: var(--color-surface);
+    transition: transform 0.2s;
+  }
+
+  &.es::before {
+    transform: translateX(100%);
+  }
+
+  span {
+    position: relative;
+    padding: 0 14px;
+  }
+}
