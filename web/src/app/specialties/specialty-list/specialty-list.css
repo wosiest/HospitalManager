@@ -97,13 +97,6 @@ input {
   font-weight: 700;
 }
 
-.notice {
-  padding: 10px 12px;
-  border-radius: 12px;
-  background: var(--color-notice-soft);
-  color: var(--color-notice);
-}
-
 /* Buttons */
 .button {
   min-height: 44px;

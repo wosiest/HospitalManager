@@ -25,6 +25,8 @@ const en = {
   'doctors.title': 'Doctors',
   'doctors.desc': 'A list of the medical personnel',
   'doctors.licenseNumber': 'License number',
+  'doctors.listLoading': 'Loading doctors...',
+  'doctors.listEmpty': 'There are no doctors registered',
 };
 
 export type TranslationKey = keyof typeof en;
@@ -56,6 +58,8 @@ const es: Record<TranslationKey, string> = {
   'doctors.title': 'Médicos',
   'doctors.desc': 'Lista del personal médico registrado',
   'doctors.licenseNumber': 'Número de licencia',
+  'doctors.listLoading': 'Cargando personal médico...',
+  'doctors.listEmpty': 'No hay médicos registrados',
 };
 
 export const translations = { en, es };
