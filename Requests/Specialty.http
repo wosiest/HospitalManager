@@ -51,6 +51,24 @@ Content-Type: application/json
 }
 
 
+### Create with less than 3 characters -> 400
+POST {{host}}/specialties
+Content-Type: application/json
+
+{
+  "name": "ab"
+}
+
+
+### Create with less than 3 characters with spaces -> 400
+POST {{host}}/specialties
+Content-Type: application/json
+
+{
+  "name": "  a"
+}
+
+
 ### Update specialty -> 200
 PUT {{host}}/specialties/{{specialtyId}}
 Content-Type: application/json
@@ -66,6 +84,15 @@ Content-Type: application/json
 
 {
   "name": "Dermatology"
+}
+
+
+### Update with less than 3 characters with spaces -> 400
+PUT {{host}}/specialties/{{specialtyId}}
+Content-Type: application/json
+
+{
+  "name": "  a"
 }
 
 
