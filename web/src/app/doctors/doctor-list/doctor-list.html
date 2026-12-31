@@ -1,1 +1,3 @@
-<p>doctor-list works!</p>
+@for (doctor of doctors(); track doctor.id) {
+  <p>{{ doctor.lastName }}, {{ doctor.firstName }}</p>
+}
