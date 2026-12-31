@@ -1,18 +1,150 @@
-import { Component, inject, signal } from '@angular/core';
-import { SpecialtyApi } from '../specialty-api';
+import { Component, computed, inject, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { getErrorMessage } from '../../shared/api-error';
 import { Specialty } from '../specialty';
+import { SpecialtyApi } from '../specialty-api';
+
+const MIN_LENGTH = 3;
 
 @Component({
-  imports: [],
+  imports: [FormsModule],
   selector: 'app-specialty-list',
   styleUrl: './specialty-list.css',
   templateUrl: './specialty-list.html',
 })
 export class SpecialtyList {
   private readonly api = inject(SpecialtyApi);
+
+  // List and search
   protected readonly specialties = signal<Specialty[]>([]);
+  protected readonly loading = signal(true);
+  protected readonly loadError = signal('');
+  protected readonly search = signal('');
+  protected readonly filtered = computed(() => {
+    const text = this.search().trim().toLowerCase();
+    return this.specialties().filter((s) => s.name.toLowerCase().includes(text));
+  });
+
+  // Create panel
+  protected readonly panelOpen = signal(false);
+  protected readonly newName = signal('');
+  protected readonly createError = signal('');
+
+  // Edit inside a card
+  protected readonly editingId = signal<number | null>(null);
+  protected readonly editName = signal('');
+  protected readonly editError = signal('');
+
+  // Delete
+  protected readonly toDelete = signal<Specialty | null>(null);
+  protected readonly deleteError = signal<{ id: number; message: string } | null>(null);
+
+  // True while a change is being saved, to avoid double clicks
+  protected readonly saving = signal(false);
 
   constructor() {
-    this.api.getAll().subscribe((list) => this.specialties.set(list));
+    this.load();
+  }
+
+  protected load() {
+    this.api.getAll().subscribe({
+      next: (list) => {
+        this.specialties.set(list);
+        this.loadError.set('');
+        this.loading.set(false);
+      },
+      error: (error) => {
+        this.loadError.set(getErrorMessage(error));
+        this.loading.set(false);
+      },
+    });
+  }
+
+  protected openPanel() {
+    this.panelOpen.set(true);
+  }
+
+  protected closePanel() {
+    this.panelOpen.set(false);
+    this.newName.set('');
+    this.createError.set('');
+  }
+
+  protected create() {
+    const name = this.newName().trim();
+    this.createError.set(this.validate(name));
+    if (this.createError() || this.saving()) return;
+
+    this.saving.set(true);
+    this.api.create(name).subscribe({
+      next: () => {
+        this.saving.set(false);
+        this.search.set('');
+        this.closePanel();
+        this.load();
+      },
+      error: (error) => {
+        this.saving.set(false);
+        this.createError.set(getErrorMessage(error));
+      },
+    });
+  }
+
+  protected startEdit(specialty: Specialty) {
+    this.editingId.set(specialty.id);
+    this.editName.set(specialty.name);
+    this.editError.set('');
+    this.deleteError.set(null);
+  }
+
+  protected cancelEdit() {
+    this.editingId.set(null);
+  }
+
+  protected saveEdit(id: number) {
+    const name = this.editName().trim();
+    this.editError.set(this.validate(name));
+    if (this.editError() || this.saving()) return;
+
+    this.saving.set(true);
+    this.api.update(id, name).subscribe({
+      next: () => {
+        this.saving.set(false);
+        this.cancelEdit();
+        this.load();
+      },
+      error: (error) => {
+        this.saving.set(false);
+        this.editError.set(getErrorMessage(error));
+      },
+    });
+  }
+
+  protected askDelete(specialty: Specialty, dialog: HTMLDialogElement) {
+    this.toDelete.set(specialty);
+    this.deleteError.set(null);
+    dialog.showModal();
+  }
+
+  protected confirmDelete(dialog: HTMLDialogElement) {
+    const specialty = this.toDelete();
+    dialog.close();
+    if (!specialty || this.saving()) return;
+
+    this.saving.set(true);
+    this.api.delete(specialty.id).subscribe({
+      next: () => {
+        this.saving.set(false);
+        this.load();
+      },
+      error: (error) => {
+        this.saving.set(false);
+        this.deleteError.set({ id: specialty.id, message: getErrorMessage(error) });
+      },
+    });
+  }
+
+  private validate(name: string): string {
+    return name.length < MIN_LENGTH ? `Use at least ${MIN_LENGTH} characters.` : '';
   }
 }
