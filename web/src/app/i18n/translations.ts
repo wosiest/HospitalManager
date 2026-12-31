@@ -18,6 +18,7 @@ const en = {
   'specialties.loading': 'Loading specialties...',
   'specialties.searchNoMatch': 'No specialties matching "{text}" were found',
   'specialties.listEmpty': 'There are no specialties yet',
+  'doctors.title': 'Doctors',
 };
 
 export type TranslationKey = keyof typeof en;
@@ -42,6 +43,7 @@ const es: Record<TranslationKey, string> = {
   'specialties.loading': 'Cargando especialidades...',
   'specialties.searchNoMatch': 'No se encontraron especialidades que coincidan con "{text}"',
   'specialties.listEmpty': 'Aún no hay especialidades',
+  'doctors.title': 'Médicos',
 };
 
 export const translations = { en, es };
