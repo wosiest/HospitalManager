@@ -39,7 +39,7 @@ th {
   color: var(--color-success);
 }
 
-.inactive{
-    background-color: var(--color-border);
-    color: var(--color-text-muted);
+.inactive {
+  background-color: var(--color-border);
+  color: var(--color-text-muted);
 }

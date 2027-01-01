@@ -17,6 +17,7 @@ export class DoctorList {
   protected readonly doctors = signal<Doctor[]>([]);
   protected readonly loading = signal(true);
   protected readonly loadError = signal('');
+  protected readonly saving = signal(false);
 
   constructor() {
     this.load();
@@ -33,6 +34,21 @@ export class DoctorList {
         this.loadError.set(getErrorMessage(error));
         this.loading.set(false);
       },
+    });
+  }
+
+  protected toggleActive(doctor: Doctor) {
+    if (this.saving()) return;
+
+    const request = doctor.isActive ? this.api.disable(doctor.id) : this.api.enable(doctor.id);
+
+    this.saving.set(true);
+    request.subscribe({
+      next: () => {
+        this.saving.set(false);
+        this.load();
+      },
+      error: () => this.saving.set(false),
     });
   }
 }
