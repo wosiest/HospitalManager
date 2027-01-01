@@ -4,6 +4,7 @@ import { getErrorMessage } from '../../shared/api-error';
 import { Translator } from '../../i18n/translator';
 import { Specialty } from '../specialty';
 import { SpecialtyApi } from '../specialty-api';
+import { Message } from '../../i18n/message';
 
 const MIN_LENGTH = 3;
 const MAX_LENGTH = 100;
@@ -21,7 +22,7 @@ export class SpecialtyList {
   // List and search
   protected readonly specialties = signal<Specialty[]>([]);
   protected readonly loading = signal(true);
-  protected readonly loadError = signal('');
+  protected readonly loadError = signal<Message>('');
   protected readonly search = signal('');
   protected readonly filtered = computed(() => {
     const text = this.search().trim().toLowerCase();
@@ -31,16 +32,16 @@ export class SpecialtyList {
   // Create panel
   protected readonly panelOpen = signal(false);
   protected readonly newName = signal('');
-  protected readonly createError = signal('');
+  protected readonly createError = signal<Message>('');
 
   // Edit inside a card
   protected readonly editingId = signal<number | null>(null);
   protected readonly editName = signal('');
-  protected readonly editError = signal('');
+  protected readonly editError = signal<Message>('');
 
   // Delete
   protected readonly toDelete = signal<Specialty | null>(null);
-  protected readonly deleteError = signal<{ id: number; message: string } | null>(null);
+  protected readonly deleteError = signal<{ id: number; message: Message } | null>(null);
 
   // True while a change is being saved, to avoid double clicks
   protected readonly saving = signal(false);
@@ -147,12 +148,12 @@ export class SpecialtyList {
     });
   }
 
-  private validate(name: string): string {
+  private validate(name: string): Message {
     return name.length < MIN_LENGTH || name.length > MAX_LENGTH
-      ? this.i18n.t('common.errorLength', {
-          min: MIN_LENGTH.toString(),
-          max: MAX_LENGTH.toString(),
-        })
+      ? {
+          key: 'common.errorLength',
+          params: { min: MIN_LENGTH.toString(), max: MAX_LENGTH.toString() },
+        }
       : '';
   }
 }

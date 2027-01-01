@@ -27,7 +27,7 @@
               <label for="edit-name">{{ i18n.t('specialties.edit') }}</label>
               <input id="edit-name" name="editName" maxlength="100" [(ngModel)]="editName" />
               @if (editError()) {
-                <p class="error" role="alert">{{ editError() }}</p>
+                <p class="error" role="alert">{{ i18n.message(editError()) }}</p>
               }
               <div class="card-actions">
                 <button type="submit" class="button primary" [disabled]="saving()">
@@ -44,7 +44,7 @@
             </div>
             <h2>{{ specialty.name }}</h2>
             @if (deleteError()?.id === specialty.id) {
-              <p class="notice" role="alert">{{ deleteError()?.message }}</p>
+              <p class="notice" role="alert">{{ i18n.message(deleteError()?.message ?? '') }}</p>
             }
             <div class="card-actions">
               <button type="button" class="button soft" (click)="startEdit(specialty)">
@@ -60,7 +60,7 @@
         @if (loading()) {
           <p class="muted">{{ i18n.t('specialties.loading') }}</p>
         } @else if (loadError()) {
-          <p class="notice" role="alert">{{ loadError() }}</p>
+          <p class="notice" role="alert">{{ i18n.message(loadError()) }}</p>
         } @else if (search()) {
           <p class="muted">{{ i18n.t('specialties.searchNoMatch', { text: search() }) }}</p>
         } @else {
@@ -82,7 +82,7 @@
             [(ngModel)]="newName"
           />
           @if (createError()) {
-            <p class="error" role="alert">{{ createError() }}</p>
+            <p class="error" role="alert">{{ i18n.message(createError()) }}</p>
           }
           <button type="submit" class="button primary" [disabled]="saving()">
             {{ i18n.t('specialties.create') }}

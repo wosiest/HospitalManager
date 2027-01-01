@@ -6,7 +6,7 @@
     </div>
   </header>
   @if (actionError()) {
-    <p class="notice" role="alert">{{ actionError() }}</p>
+    <p class="notice" role="alert">{{ i18n.message(actionError()) }}</p>
   }
   <div class="table-card">
     <table>
@@ -57,7 +57,7 @@
               @if (loading()) {
                 <p class="muted">{{ i18n.t('doctors.listLoading') }}</p>
               } @else if (loadError()) {
-                <p class="notice" role="alert">{{ loadError() }}</p>
+                <p class="notice" role="alert">{{ i18n.message(loadError()) }}</p>
               } @else {
                 <p class="muted">{{ i18n.t('doctors.listEmpty') }}</p>
               }

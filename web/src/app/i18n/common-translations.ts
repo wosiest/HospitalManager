@@ -21,6 +21,8 @@ const en = {
   'common.actions': 'Actions',
   'common.enable': 'Enable',
   'common.disable': 'Disable',
+  'common.errorConnection': 'Could not connect to the server.',
+  'common.errorUnknown': 'Something went wrong. Please try again.',
 };
 
 const es: Record<keyof typeof en, string> = {
@@ -46,6 +48,8 @@ const es: Record<keyof typeof en, string> = {
   'common.actions': 'Acciones',
   'common.enable': 'Habilitar',
   'common.disable': 'Deshabilitar',
+  'common.errorConnection': 'No se pudo conectar con el servidor.',
+  'common.errorUnknown': 'Algo salió mal. Inténtalo de nuevo.',
 };
 
 export const commonTranslations = { en, es };

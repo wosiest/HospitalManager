@@ -1,5 +1,6 @@
 import { effect, Service, signal } from '@angular/core';
 import { Language, TranslationKey, translations } from './translations';
+import { Message } from './message';
 
 @Service()
 export class Translator {
@@ -21,5 +22,10 @@ export class Translator {
       text = text.replace(`{${name}}`, () => value);
     }
     return text;
+  }
+
+  message(message: Message): string {
+    if (typeof message === 'string') return message;
+    return this.t(message.key, message.params);
   }
 }
