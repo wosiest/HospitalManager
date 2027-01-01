@@ -3,6 +3,7 @@ import { Translator } from '../../i18n/translator';
 import { getErrorMessage } from '../../shared/api-error';
 import { Doctor } from '../doctor';
 import { DoctorApi } from '../doctor-api';
+import { Message } from '../../i18n/message';
 
 @Component({
   imports: [],
@@ -16,9 +17,9 @@ export class DoctorList {
 
   protected readonly doctors = signal<Doctor[]>([]);
   protected readonly loading = signal(true);
-  protected readonly loadError = signal('');
+  protected readonly loadError = signal<Message>('');
   protected readonly saving = signal(false);
-  protected readonly actionError = signal('');
+  protected readonly actionError = signal<Message>('');
 
   constructor() {
     this.load();
