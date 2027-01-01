@@ -43,3 +43,7 @@ th {
   background-color: var(--color-border);
   color: var(--color-text-muted);
 }
+
+.page > .notice {
+  margin-bottom: 16px;
+}

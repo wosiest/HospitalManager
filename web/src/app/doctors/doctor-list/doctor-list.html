@@ -5,6 +5,9 @@
       <p class="muted">{{ i18n.t('doctors.desc') }}</p>
     </div>
   </header>
+  @if (actionError()) {
+    <p class="notice" role="alert">{{ actionError() }}</p>
+  }
   <div class="table-card">
     <table>
       <thead>
