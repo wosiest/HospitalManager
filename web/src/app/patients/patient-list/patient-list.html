@@ -1,0 +1,76 @@
+<main class="page">
+  <header class="page-header">
+    <div>
+      <h1>{{ i18n.t('patients.title') }}</h1>
+      <p class="muted">{{ i18n.t('patients.desc') }}</p>
+    </div>
+  </header>
+  @if (actionError()) {
+    <p class="notice" role="alert">{{ actionError() }}</p>
+  }
+  <div class="table-card">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{{ i18n.t('common.fullName') }}</th>
+          <th scope="col">{{ i18n.t('common.nationalId') }}</th>
+          <th scope="col">{{ i18n.t('patients.allergies') }}</th>
+          <th scope="col">{{ i18n.t('common.status') }}</th>
+          <th scope="col">{{ i18n.t('common.actions') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (patient of patients(); track patient.id) {
+          <tr>
+            <td>{{ patient.lastName }}, {{ patient.firstName }}</td>
+            <td>{{ patient.nationalId }}</td>
+            <td>
+              @if (patient.allergyStatus === 'Yes') {
+                <div class="chips">
+                  @for (allergy of patient.allergies; track allergy) {
+                    <span class="chip warning">{{ allergy }}</span>
+                  }
+                </div>
+              } @else if (patient.allergyStatus === 'No') {
+                <span class="muted">{{ i18n.t('patients.allergyNo') }}</span>
+              } @else {
+                <span class="chip danger">{{ i18n.t('patients.allergyUnknown') }}</span>
+              }
+            </td>
+            <td>
+              <span
+                class="chip"
+                [class.active]="patient.isActive"
+                [class.inactive]="!patient.isActive"
+              >
+                {{ i18n.t(patient.isActive ? 'common.active' : 'common.inactive') }}
+              </span>
+            </td>
+            <td>
+              <button
+                type="button"
+                class="button"
+                [disabled]="saving()"
+                (click)="toggleActive(patient)"
+              >
+                {{ i18n.t(patient.isActive ? 'common.disable' : 'common.enable') }}
+              </button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="5">
+              @if (loading()) {
+                <p class="muted">{{ i18n.t('patients.listLoading') }}</p>
+              } @else if (loadError()) {
+                <p class="notice" role="alert">{{ loadError() }}</p>
+              } @else {
+                <p class="muted">{{ i18n.t('patients.listEmpty') }}</p>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</main>
