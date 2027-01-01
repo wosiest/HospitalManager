@@ -1,0 +1,70 @@
+<main class="page">
+  <header class="page-header">
+    <div>
+      <h1>{{ i18n.t('doctors.title') }}</h1>
+      <p class="muted">{{ i18n.t('doctors.desc') }}</p>
+    </div>
+  </header>
+  @if (actionError()) {
+    <p class="notice" role="alert">{{ actionError() }}</p>
+  }
+  <div class="table-card">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{{ i18n.t('common.fullName') }}</th>
+          <th scope="col">{{ i18n.t('doctors.licenseNumber') }}</th>
+          <th scope="col">{{ i18n.t('specialties.title') }}</th>
+          <th scope="col">{{ i18n.t('common.status') }}</th>
+          <th scope="col">{{ i18n.t('common.actions') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (doctor of doctors(); track doctor.id) {
+          <tr>
+            <td>{{ doctor.lastName }}, {{ doctor.firstName }}</td>
+            <td>{{ doctor.licenseNumber }}</td>
+            <td>
+              <div class="chips">
+                @for (specialty of doctor.specialties; track specialty.id) {
+                  <span class="chip">{{ specialty.name }}</span>
+                }
+              </div>
+            </td>
+            <td>
+              <span
+                class="chip"
+                [class.active]="doctor.isActive"
+                [class.inactive]="!doctor.isActive"
+              >
+                {{ i18n.t(doctor.isActive ? 'common.active' : 'common.inactive') }}
+              </span>
+            </td>
+            <td>
+              <button
+                type="button"
+                class="button"
+                [disabled]="saving()"
+                (click)="toggleActive(doctor)"
+              >
+                {{ i18n.t(doctor.isActive ? 'common.disable' : 'common.enable') }}
+              </button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="5">
+              @if (loading()) {
+                <p class="muted">{{ i18n.t('doctors.listLoading') }}</p>
+              } @else if (loadError()) {
+                <p class="notice" role="alert">{{ loadError() }}</p>
+              } @else {
+                <p class="muted">{{ i18n.t('doctors.listEmpty') }}</p>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</main>
