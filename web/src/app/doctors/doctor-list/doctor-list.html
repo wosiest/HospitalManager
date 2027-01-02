@@ -22,7 +22,15 @@
       <tbody>
         @for (doctor of doctors(); track doctor.id) {
           <tr>
-            <td>{{ doctor.lastName }}, {{ doctor.firstName }}</td>
+            <td>
+              <button
+                type="button"
+                class="link-button"
+                (click)="openDetails(doctor, detailsDialog)"
+              >
+                {{ doctor.lastName }}, {{ doctor.firstName }}
+              </button>
+            </td>
             <td>{{ doctor.licenseNumber }}</td>
             <td>
               <div class="chips">
@@ -67,4 +75,13 @@
       </tbody>
     </table>
   </div>
+
+  <dialog #detailsDialog class="dialog" aria-labelledby="details-title">
+    @if (selected(); as doctor) {
+      <h2 id="details-title">{{ doctor.firstName }} {{ doctor.lastName }}</h2>
+    }
+    <button type="button" class="button" (click)="detailsDialog.close()">
+      {{ i18n.t('common.close') }}
+    </button>
+  </dialog>
 </main>

@@ -97,20 +97,6 @@ input {
   font-weight: 700;
 }
 
-.dialog {
-  box-sizing: border-box;
-  width: min(420px, calc(100% - 48px));
-  padding: 28px;
-  border: 0;
-  border-radius: var(--radius-card);
-  background: var(--color-surface);
-  color: var(--color-text);
-}
-
-.dialog::backdrop {
-  background: rgb(58 35 52 / 0.45);
-}
-
 .dialog .muted {
   margin: 10px 0 24px;
 }

@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, computed } from '@angular/core';
 import { Translator } from '../../i18n/translator';
 import { getErrorMessage } from '../../shared/api-error';
 import { Doctor } from '../doctor';
@@ -20,6 +20,10 @@ export class DoctorList {
   protected readonly loadError = signal<Message>('');
   protected readonly saving = signal(false);
   protected readonly actionError = signal<Message>('');
+  protected readonly selectedId = signal<number | null>(null);
+  protected readonly selected = computed(() =>
+    this.doctors().find((doctor) => doctor.id === this.selectedId()),
+  );
 
   constructor() {
     this.load();
@@ -56,5 +60,10 @@ export class DoctorList {
         this.saving.set(false);
       },
     });
+  }
+
+  protected openDetails(doctor: Doctor, dialog: HTMLDialogElement) {
+    this.selectedId.set(doctor.id);
+    dialog.showModal();
   }
 }
